@@ -6,4 +6,14 @@ This Wiki is intended to collect information about how to use Orchestra, not how
 
 Orchestra is a full-featured Visual Flow Programming Interface for Python that runs inside of Jupyter Notebooks. Visual flow programming has many other uses in many domains (MaxMSP, Grasshopper, Labview, and others), but Orchestra aims to be the best targeted at general-purpose Machine Learning and Data Munging Tasks. It allows you to write powerful python scripts without knowing python syntax or the details of the python functions you're calling underneath. It looks like this:
 
-******
+[SCREENSHOT]
+
+# Feature Overview
+- Start working immediately without knowing any Python!
+- View Pandas Dataframes as normal Spreadsheets
+- Copy/Paste From Dataframes to Spreadsheets
+- Import/Export CSV or JSON data
+- Visualize using Matplotlib
+- Work on numerous datasets at once
+- Get immediate and helpful feedback about errors in your code. They turn red, and show you the corresponding error message!
+- Iterate faster than you ever could while writing code
