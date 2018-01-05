@@ -25,7 +25,7 @@ To view this as a spreadsheet in Orchestra:
 ![image](https://user-images.githubusercontent.com/1693906/34597186-1035f7fc-f19a-11e7-8292-2d50cc1c871a.png)
 - Left-click the `Spreadsheet` component once. You'll see a spreadsheet interface take over the screen:
 
-*****************
+![image](https://user-images.githubusercontent.com/1693906/34597950-d0e4b778-f19e-11e7-99ec-1d66606a25a2.png)
 - Note that this spreadsheet view has some conveniences that Jupyter presentations of CSVs don't:
 1. You can select arbitrary sections of cells and copy/paste them into your spreadsheet program of choice
 2. It should be able to handle fairly large amounts of data at once, and continue to scroll performantly. There are limits of course, but these limits are much higher than many other forms of CSV viewing.
