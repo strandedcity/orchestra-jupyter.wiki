@@ -96,4 +96,15 @@ We can improve the flexibility of our "add column to CSV" Orchestra definition i
 
 ![image](https://user-images.githubusercontent.com/1693906/34636744-1f99f5a4-f25d-11e7-8faa-154f1bd80d4b.png)
 
- 
+## Completing the Journey: Sampling the CSV
+
+Adding a random number column is one (somewhat roundabout) way of sampling data from a CSV. A more straightforward way would have been to use the `Sample` component which preserves the row indices. Note that this spreadsheet shows a random 10 rows from the iris dataset, but keeps them labeled correctly:
+
+![image](https://user-images.githubusercontent.com/1693906/34637058-9d46eaf2-f262-11e7-914d-26311c4681c3.png)
+
+But as an example, it's helpful to learn how to add a column. Additionally, if we did want to sample this way, we can learn one more topic: masks.
+
+To sample the spreadsheet based on our random number column (or perhaps any other data you might be interested in "selecting" from the CSV), we primarily need to use the "Dataframe Mask" component. 
+
+************
+TODO: .... gotta code up dataframe mask, which is complicated because the Py function needs to receive something like this: `data[data.density > 100]` ie, the `>` needs to be a string literal, not an evaluated string variable. Same for "data.density" ... "data" is a variable, but "density" is a string literal. HMMMM. Perhaps I want an `interpretAs: STRING_LITERAL` ?
