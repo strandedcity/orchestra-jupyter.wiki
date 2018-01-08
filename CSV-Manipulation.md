@@ -96,7 +96,7 @@ We can improve the flexibility of our "add column to CSV" Orchestra definition i
 
 ![image](https://user-images.githubusercontent.com/1693906/34636744-1f99f5a4-f25d-11e7-8faa-154f1bd80d4b.png)
 
-## Completing the Journey: Sampling the CSV
+## Sampling the CSV
 
 Adding a random number column is one (somewhat roundabout) way of sampling data from a CSV. A more straightforward way would have been to use the `Sample` component which preserves the row indices. Note that this spreadsheet shows a random 10 rows from the iris dataset, but keeps them labeled correctly:
 
@@ -104,7 +104,23 @@ Adding a random number column is one (somewhat roundabout) way of sampling data 
 
 But as an example, it's helpful to learn how to add a column. Additionally, if we did want to sample this way, we can learn one more topic: masks.
 
+## Masking Rows
+
 To sample the spreadsheet based on our random number column (or perhaps any other data you might be interested in "selecting" from the CSV), we primarily need to use the "Dataframe Mask" component. 
 
-************
-TODO: .... gotta code up dataframe mask, which is complicated because the Py function needs to receive something like this: `data[data.density > 100]` ie, the `>` needs to be a string literal, not an evaluated string variable. Same for "data.density" ... "data" is a variable, but "density" is a string literal. HMMMM. Perhaps I want an `interpretAs: STRING_LITERAL` ?
+"Masking" is the idea that you can run a test on every cell of a Dataframe, filtering the dataframe such that it only includes rows where the test passes. You're basically asking a question like "is the value of a particular column greater than 0.5? If so, include the row in the resulting dataframe. Otherwise, don't." If you're familiar with graphics, you can think of masking as working like an alpha channel: it's a black and white filter that affects what's visible in the dataframe underneath.
+
+The single-step way to use a mask for simple tests is the `Dataframe Mask` component, which simply filters a Dataframe to show only those rows where a particular column's value is greater than, less than, equal to, or not equal to, a provided value. For the sampling question at hand, if you wanted a 50% sample, you can mask with the following values:
+
+- `D`: The Dataframe you want to mask
+- `I`: The index you want to mask, in this case the string `random` (which is the name of our column)
+- `C`: The Comparator to use (`<`,`>`,`==`,`!=`,`is`, or `is not`)
+- `V`: The value to compare to. Type `0.5` for a 50% random sample
+
+And voila!
+
+![image](https://user-images.githubusercontent.com/1693906/34660304-19b190ee-f3f6-11e7-9114-2388c4f50d59.png)
+
+![image](https://user-images.githubusercontent.com/1693906/34660313-2c53369e-f3f6-11e7-867c-50a98d4deadb.png)
+
+(notice every row's "random" value is `>` `0.5` in the second screenshot)
